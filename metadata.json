@@ -1,0 +1,6 @@
+{
+  "name": "Battleverse",
+  "description": "Original 3D tactical shooter, battle royale, hero arena, and zombie survival Android game powered by OpenGL ES 3.0 and Firebase multiplayer services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

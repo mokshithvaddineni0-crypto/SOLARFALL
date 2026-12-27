@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Private player progression, loadout, cosmetics, settings, and lifetime stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of owner" },
+        "callsign": { "type": "string", "description": "Player display callsign" },
+        "friendCode": { "type": "string", "description": "Shareable 8-char friend code" },
+        "xp": { "type": "integer", "description": "Total XP earned" },
+        "level": { "type": "integer", "description": "Current player level" },
+        "rankPoints": { "type": "integer", "description": "Competitive ranked MMR points" },
+        "credits": { "type": "integer", "description": "Earned gameplay credits for unlocks" },
+        "gems": { "type": "integer", "description": "Seasonal cosmetic gems" },
+        "equippedHeroId": { "type": "string", "description": "Active hero ID" },
+        "equippedWeaponId": { "type": "string", "description": "Active primary weapon ID" },
+        "equippedSecondaryId": { "type": "string", "description": "Active secondary weapon ID" },
+        "selectedSkin": { "type": "string", "description": "Selected cosmetic skin key" },
+        "selectedScope": { "type": "string", "description": "Selected weapon optic key" },
+        "graphicsQuality": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "ULTRA", "EPIC"] },
+        "sensitivity": { "type": "number", "description": "Touch look sensitivity multiplier" },
+        "sfxVolume": { "type": "number", "description": "SFX audio volume 0..1" },
+        "musicVolume": { "type": "number", "description": "Music/ambient volume 0..1" },
+        "autoFire": { "type": "boolean", "description": "Auto-fire when crosshair locks on target" },
+        "showFps": { "type": "boolean", "description": "Display live FPS telemetry" },
+        "unlockedHeroIds": { "type": "array", "description": "Owned hero IDs" },
+        "unlockedWeaponIds": { "type": "array", "description": "Owned weapon IDs" },
+        "unlockedSkins": { "type": "array", "description": "Owned cosmetic skin IDs" },
+        "heroLevels": { "type": "object", "description": "Map of heroId to skill level" },
+        "battlePassXp": { "type": "integer", "description": "Seasonal battle pass XP" },
+        "claimedPassTiers": { "type": "array", "description": "Claimed tier numbers" },
+        "claimedMissions": { "type": "array", "description": "Claimed mission IDs" },
+        "dailyStreak": { "type": "integer", "description": "Consecutive daily reward streak" },
+        "lastDailyClaimDay": { "type": "integer", "description": "Epoch day of last daily claim" },
+        "kills": { "type": "integer" },
+        "deaths": { "type": "integer" },
+        "headshots": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "zombiesEliminated": { "type": "integer" },
+        "totalDamage": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "callsign", "xp", "level", "rankPoints", "credits", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly readable competitive ranking record with no PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "callsign": { "type": "string" },
+        "level": { "type": "integer" },
+        "rankPoints": { "type": "integer" },
+        "rankTier": { "type": "string" },
+        "kills": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "favoriteHeroId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "callsign", "level", "rankPoints", "rankTier", "kills", "wins", "updatedAt"]
+    },
+    "FriendEntry": {
+      "title": "FriendEntry",
+      "description": "User-scoped friend bookmark.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "friendCode": { "type": "string" },
+        "friendCallsign": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "friendCode", "friendCallsign", "createdAt"]
+    },
+    "MatchHistoryRecord": {
+      "title": "MatchHistoryRecord",
+      "description": "User-scoped completed match summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mode": { "type": "string" },
+        "mapName": { "type": "string" },
+        "heroId": { "type": "string" },
+        "weaponId": { "type": "string" },
+        "victory": { "type": "boolean" },
+        "placement": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "deaths": { "type": "integer" },
+        "headshots": { "type": "integer" },
+        "damage": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "creditsEarned": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "mode", "mapName", "victory", "placement", "kills", "deaths", "xpEarned", "createdAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Online multiplayer lobby room for matchmaking, squads, and custom matches.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "roomName": { "type": "string" },
+        "mode": { "type": "string" },
+        "subMode": { "type": "string" },
+        "mapId": { "type": "string" },
+        "status": { "type": "string", "enum": ["WAITING", "STARTING", "IN_PROGRESS", "FINISHED"] },
+        "maxPlayers": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "memberNames": { "type": "object" },
+        "privateRoom": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "roomCode", "roomName", "mode", "mapId", "status", "maxPlayers", "memberUids", "createdAt", "updatedAt"]
+    },
+    "RoomPlayerState": {
+      "title": "RoomPlayerState",
+      "description": "Live multiplayer player telemetry synced inside a match room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "callsign": { "type": "string" },
+        "heroId": { "type": "string" },
+        "ready": { "type": "boolean" },
+        "posX": { "type": "number" },
+        "posY": { "type": "number" },
+        "posZ": { "type": "number" },
+        "yaw": { "type": "number" },
+        "hp": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "deaths": { "type": "integer" },
+        "score": { "type": "integer" },
+        "team": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "callsign", "heroId", "ready", "memberUids", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "PlayerProfile" },
+      "description": "Private authenticated player profile and progression"
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "FriendEntry" },
+      "description": "User-scoped friends list"
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": { "$ref": "MatchHistoryRecord" },
+      "description": "User-scoped match history records"
+    },
+    "/leaderboards/{userId}": {
+      "schema": { "$ref": "LeaderboardEntry" },
+      "description": "Public competitive leaderboard entries without PII"
+    },
+    "/match_rooms/{roomId}": {
+      "schema": { "$ref": "MatchRoom" },
+      "description": "Online multiplayer squad and custom match rooms"
+    },
+    "/match_rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "RoomPlayerState" },
+      "description": "Synced player telemetry and readiness in a match room"
+    }
+  }
+}
